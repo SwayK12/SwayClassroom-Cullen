@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html class="dark-mode" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" name="viewport"/>
+<title>Sway Classroom — AI-scaffolded discussions for middle &amp; high school</title>
+<meta name="description" content="Sway Classroom provides middle and high school students with structured, AI-scaffolded practice in constructive disagreement, building communication and critical thinking skills."/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-color: #000000;
+    --card-bg: #0a0a14;
+    --card-header-bg: #0f0f1d;
+    --text-color: #ffffff;
+    --text-secondary: #b0b0c8;
+    --muted-text-color: #6a6a8a;
+    --border-color: #1f1f2d;
+    --primary-color: #8a8aff;
+    --primary-glow: rgba(138, 138, 255, 0.15);
+    --link-color: #a3a3ff;
+    --highlight-bg: rgba(138, 138, 255, 0.1);
+    --stat-bg: #0d0d1a;
+    --section-alt-bg: #050510;
+  }
+
+  html.light-mode {
+    --bg-color: #f5f7fa;
+    --card-bg: #ffffff;
+    --card-header-bg: #f0f5fc;
+    --text-color: #2c3e50;
+    --text-secondary: #5a6a7e;
+    --muted-text-color: #5a6a7e;
+    --border-color: #d1d9e6;
+    --primary-color: #23004D;
+    --primary-glow: rgba(35, 0, 77, 0.08);
+    --link-color: #23004D;
+    --highlight-bg: rgba(35, 0, 77, 0.05);
+    --stat-bg: #f0f2f8;
+    --section-alt-bg: #eef1f7;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+  }
+
+  html.light-mode .nav {
+    background-color: rgba(245, 247, 250, 0.9);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-color);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-brand span {
+    color: var(--primary-color);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary-color);
+  }
+
+  .nav-cta {
+    background: var(--primary-color);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .container-narrow {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 140px 0 80px;
+    position: relative;
+  }
+
+  .hero-inner {
+    max-width: 820px;
+  }
+
+  .hero-tagline {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--primary-color);
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 720px;
+  }
+
+  .hero-subtitle strong {
+    color: var(--text-color);
+    font-weight: 600;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(138, 138, 255, 0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(138, 138, 255, 0.35);
+  }
+
+  html.light-mode .btn-primary {
+    box-shadow: 0 4px 15px rgba(35, 0, 77, 0.2);
+  }
+
+  html.light-mode .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(35, 0, 77, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1.5px solid var(--primary-color);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary-glow);
+    transform: translateY(-2px);
+  }
+
+  /* ── Sections ── */
+  .section {
+    padding: 80px 0;
+  }
+
+  .section-alt {
+    background-color: var(--section-alt-bg);
+  }
+
+  .section-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── Feature Cards (What is Sway) ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .feature-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .feature-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 30px var(--primary-glow);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .feature-icon i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+  }
+
+  .feature-card h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── Subject Area Cards ── */
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .subject-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .subject-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 30px var(--primary-glow);
+  }
+
+  .subject-card-full {
+    grid-column: 1 / -1;
+  }
+
+  .subject-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+
+  .subject-card h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .subject-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .subject-examples {
+    font-size: 0.88rem;
+    color: var(--muted-text-color);
+    font-style: italic;
+    line-height: 1.6;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border-color);
+  }
+
+  /* ── Stats Row ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-card {
+    background: var(--stat-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: border-color 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--primary-color);
+  }
+
+  .stat-number {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.4rem;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ── How It Works ── */
+  .how-list {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .how-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .how-item:hover {
+    border-color: var(--primary-color);
+  }
+
+  .how-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .how-icon i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+  }
+
+  .how-item h3 {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .how-item p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ── Links Section ── */
+  .links-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    padding: 0.6rem 1.4rem;
+    color: var(--primary-color);
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .link-pill:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-glow);
+    transform: translateY(-1px);
+  }
+
+  .link-pill i {
+    font-size: 0.85rem;
+  }
+
+  /* ── Partners / CTA Section ── */
+  .partners-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .partner-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .partner-item:hover {
+    border-color: var(--primary-color);
+  }
+
+  .partner-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .partner-icon i {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+  }
+
+  .partner-item h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .partner-item p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .cta-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .cta-box h3 {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-box p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .cta-box .btn {
+    margin: 0 0.4rem;
+  }
+
+  .contact-line {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted-text-color);
+  }
+
+  .contact-line a {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+
+  .contact-line a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background-color: var(--card-header-bg);
+    padding: 2.5rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+  }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted-text-color);
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Theme Toggle ── */
+  .theme-toggle {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: var(--card-bg);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 200;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }
+
+  .theme-toggle i {
+    font-size: 1.3rem;
+    color: var(--text-color);
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 992px) {
+    .hero h1 { font-size: 2.4rem; }
+    .section-title { font-size: 1.7rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .subjects-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .partners-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 110px 0 60px; }
+    .hero h1 { font-size: 2rem; }
+    .section { padding: 60px 0; }
+    .section-title { font-size: 1.4rem; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero-cta-row { flex-direction: column; align-items: flex-start; }
+    .container, .container-narrow { padding: 0 1.2rem; }
+    .nav-inner { padding: 0 1.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 1.6rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-card { padding: 1.2rem 0.8rem; }
+    .stat-number { font-size: 1.6rem; }
+    .feature-card, .subject-card, .how-item { padding: 1.4rem; }
+    .cta-box { padding: 1.8rem 1.2rem; }
+  }
+
+  /* ── Mobile Nav ── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 99;
+    padding: 1rem 2rem 1.5rem;
+  }
+
+  .mobile-nav.open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .mobile-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.2s;
+  }
+
+  .mobile-nav a:hover {
+    color: var(--primary-color);
+  }
+
+  /* ── Smooth scroll ── */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (hover: none) {
+    .feature-card:hover,
+    .subject-card:hover,
+    .how-item:hover,
+    .stat-card:hover,
+    .partner-item:hover {
+      border-color: var(--border-color);
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">sway <span>classroom</span></a>
+    <ul class="nav-links">
+      <li><a href="#what">What is Sway</a></li>
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#evidence">Evidence</a></li>
+      <li><a href="#join" class="nav-cta">Join Us</a></li>
+    </ul>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#what" class="mobile-nav-link">What is Sway</a>
+  <a href="#subjects" class="mobile-nav-link">Subjects</a>
+  <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+  <a href="#evidence" class="mobile-nav-link">Evidence</a>
+  <a href="#join" class="mobile-nav-link">Join Us</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-tagline">AI-scaffolded discussions for middle &amp; high school</div>
+      <h1>Talk more.<br/><em>Fight less.</em></h1>
+      <p class="hero-subtitle">
+        About <strong>50% of employers</strong> report that even college graduates lack the critical thinking and communication skills essential for workplace success&mdash;a gap that begins much earlier in students' educational journey. <strong>Students are struggling with the dialogue and reasoning competencies that employers, colleges, and communities desperately need.</strong>
+      </p>
+      <p class="hero-subtitle">
+        We are seeking partners to help us develop <strong>Sway Classroom</strong>, a platform that meets these needs by providing middle and high school students with structured, AI-scaffolded practice in constructive disagreement&mdash;building the communication and critical thinking skills that students need throughout their academic careers and lives.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#join" class="btn btn-primary"><i class="fas fa-handshake"></i> Partner with Us</a>
+        <a href="https://swaybeta.ai" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-play"></i> See College Sway</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What is Sway Classroom -->
+<section class="section section-alt" id="what">
+  <div class="container">
+    <div class="section-label">Platform</div>
+    <h2 class="section-title">What is Sway Classroom?</h2>
+    <p class="section-desc">
+      Sway Classroom builds on the success of Sway at <strong>over 100 colleges and universities</strong>. The platform connects student pairs who disagree over topics chosen by their teacher and uses AI to facilitate open, thoughtful conversations&mdash;helping students develop the dialogue and critical thinking skills they need across all subject areas.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+        <h3>Discussion Guidance</h3>
+        <p>An AI Guide participates in every chat, de-escalating tense moments, ensuring students aren't talking past each other, and making sure everyone's voice is heard. Guide improves student reasoning by posing challenging questions, prompting students to clarify vague arguments, uncovering implicit assumptions, and providing relevant information.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-pen-fancy"></i></div>
+        <h3>Charitable Rephrasing</h3>
+        <p>When a student composes a message with unconstructive language, the platform suggests a more effective way to convey their point. This provides immediate feedback to help students develop habits of clear, respectful communication while preserving their core meaning.</p>
+      </div>
+    </div>
+
+    <div class="links-row">
+      <a href="https://swaybeta.ai" target="_blank" rel="noopener" class="link-pill">
+        <i class="fas fa-play-circle"></i> Demo Video
+      </a>
+      <a href="https://web.swaybeta.ai/instructor_reports.html" target="_blank" rel="noopener" class="link-pill">
+        <i class="fas fa-file-alt"></i> Instructor Reports
+      </a>
+      <a href="https://web.swaybeta.ai/feedback.html" target="_blank" rel="noopener" class="link-pill">
+        <i class="fas fa-star"></i> Student Feedback
+      </a>
+      <a href="https://swaybeta.ai" target="_blank" rel="noopener" class="link-pill">
+        <i class="fas fa-rocket"></i> Try It Out
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Application Across Subject Areas -->
+<section class="section" id="subjects">
+  <div class="container">
+    <div class="section-label">Flexible</div>
+    <h2 class="section-title">Application Across Subject Areas</h2>
+    <p class="section-desc">
+      Teachers can use Sway Classroom wherever students need to clarify their values, engage with diverse viewpoints, and develop critical thinking.
+    </p>
+
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <div class="subject-icon"><i class="fas fa-landmark"></i></div>
+        <h3>Civics &amp; Social Studies</h3>
+        <p>Students can discuss constitutional principles, current events, or policy debates&mdash;building civic reasoning and identity, empowering them to articulate their perspectives, and develop respect for difference.</p>
+        <div class="subject-examples">Should voting be mandatory? What are the limits of free speech? How should we balance individual rights and community safety?</div>
+      </div>
+      <div class="subject-card">
+        <div class="subject-icon"><i class="fas fa-scroll"></i></div>
+        <h3>History</h3>
+        <p>Students can discuss historical events, controversies, and figures&mdash;deepening their historical knowledge while developing their own perspectives.</p>
+        <div class="subject-examples">Was the American Revolution justified? How should we remember complicated historical figures? What drove the behavior of historical characters?</div>
+      </div>
+      <div class="subject-card">
+        <div class="subject-icon"><i class="fas fa-book-open"></i></div>
+        <h3>English Language Arts</h3>
+        <p>Students can engage with controversial themes in literature, debate character motivations, or explore different interpretations&mdash;strengthening argumentation, textual analysis, and communication skills.</p>
+        <div class="subject-examples">Who bears more responsibility in Romeo and Juliet? Is the ending of a novel satisfying? How do different characters' perspectives shape the story?</div>
+      </div>
+      <div class="subject-card">
+        <div class="subject-icon"><i class="fas fa-flask"></i></div>
+        <h3>Science &amp; Ethics</h3>
+        <p>Students can explore ethical dimensions of scientific topics like climate change, genetic engineering, or animal testing&mdash;developing skills in evaluating evidence, reasoning about uncertainty, and considering societal impacts.</p>
+        <div class="subject-examples">When is it okay to break rules? How urgent is climate change?</div>
+      </div>
+      <div class="subject-card subject-card-full">
+        <div class="subject-icon"><i class="fas fa-heart"></i></div>
+        <h3>Social and Emotional Learning (SEL)</h3>
+        <p>Students can practice perspective-taking, empathy, self-awareness, and emotional regulation while discussing topics that matter to them.</p>
+        <div class="subject-examples">How do we balance honesty and kindness?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Free, Safe, Simple -->
+<section class="section section-alt" id="how-it-works">
+  <div class="container">
+    <div class="section-label">For Teachers</div>
+    <h2 class="section-title">Free, Safe, and Simple to Use</h2>
+    <p class="section-desc">
+      Our goal is to make Sway Classroom free, and it is designed to be easy for teachers to use.
+    </p>
+
+    <div class="how-list">
+      <div class="how-item">
+        <div class="how-icon"><i class="fas fa-magic"></i></div>
+        <div>
+          <h3>Automated Administration</h3>
+          <p>The platform automates administrative tasks: it solicits student opinions, pairs students who disagree, notifies students of new messages, reminds them of deadlines, and administers post-chat quizzes to assess students' understanding.</p>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-icon"><i class="fas fa-lock"></i></div>
+        <div>
+          <h3>Private &amp; Encrypted</h3>
+          <p>To encourage free expression, chats are private and encrypted&mdash;teachers can't read them. However, Sway provides high-level summaries and common themes in instructor reports.</p>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h3>Safety Built In</h3>
+          <p>Sway's AI Guide <strong>blocks slurs, personal attacks, and insults</strong> that hold no value for furthering discussion, keeping conversations constructive and respectful.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Evidence -->
+<section class="section" id="evidence">
+  <div class="container">
+    <div class="section-label">Results</div>
+    <h2 class="section-title">Early Evidence from College Sway</h2>
+    <p class="section-desc">
+      Since mid-2024, thousands of college students have used Sway to discuss highly contentious topics. These results demonstrate the platform's potential for younger learners.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">83%</div>
+        <div class="stat-label">rated Guide's contributions as improving the discussion</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">91%</div>
+        <div class="stat-label">felt comfortable sharing honest opinions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">88%</div>
+        <div class="stat-label">said their partner genuinely tried to understand their perspective</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">97%</div>
+        <div class="stat-label">agreed their partner was respectful</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">0.3%</div>
+        <div class="stat-label">of messages flagged as potentially unconstructive</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Join Us -->
+<section class="section section-alt" id="join">
+  <div class="container">
+    <div class="section-label">Get Involved</div>
+    <h2 class="section-title">Join Us</h2>
+    <p class="section-desc">
+      We are seeking partners to help bring Sway Classroom to life. Whether you represent a school, school district, educational organization/agency, or funder, we'd like to explore how we might work together to adapt this platform for middle and high school students.
+    </p>
+
+    <div class="partners-grid">
+      <div class="partner-item">
+        <div class="partner-icon"><i class="fas fa-book"></i></div>
+        <div>
+          <h4>Curriculum &amp; Content Partners</h4>
+          <p>Develop standards-aligned discussion topics and teacher resources.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon"><i class="fas fa-school"></i></div>
+        <div>
+          <h4>Schools &amp; Districts</h4>
+          <p>Pilot Sway Classroom with your students and teachers.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon"><i class="fas fa-microscope"></i></div>
+        <div>
+          <h4>Research Partners</h4>
+          <p>Study the developmental and educational impacts of the platform.</p>
+        </div>
+      </div>
+      <div class="partner-item">
+        <div class="partner-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <div>
+          <h4>Funders</h4>
+          <p>Help ensure that Sway Classroom is free for schools.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>Ready to get started?</h3>
+      <p>Whether you are interested in partnering with us or simply staying informed about Sway Classroom, join our contact list or reach out directly.</p>
+      <a href="mailto:michael.strambler@yale.edu" class="btn btn-primary"><i class="fas fa-envelope"></i> Contact Us</a>
+      <div class="contact-line">
+        <strong>Contact:</strong> Michael Strambler, Ph.D. &mdash; <a href="mailto:michael.strambler@yale.edu">michael.strambler@yale.edu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>
+      <em>Sway Classroom</em> is a project led by Dr. Michael Strambler in collaboration with Drs. Simon Cullen and Nicholas DiBella, the founders of <a href="https://swaybeta.ai" target="_blank" rel="noopener">Sway</a>. <a href="https://heterodoxacademy.org" target="_blank" rel="noopener">Heterodox Academy</a> provides support for both versions of Sway.
+    </p>
+  </div>
+</footer>
+
+<!-- Theme Toggle -->
+<div class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode">
+  <i class="fas fa-sun"></i>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Theme toggle
+  const toggle = document.getElementById('theme-toggle');
+  const icon = toggle.querySelector('i');
+  const saved = localStorage.getItem('sway-classroom-theme') || 'dark';
+
+  function setTheme(mode) {
+    if (mode === 'light') {
+      document.documentElement.classList.remove('dark-mode');
+      document.documentElement.classList.add('light-mode');
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+    } else {
+      document.documentElement.classList.remove('light-mode');
+      document.documentElement.classList.add('dark-mode');
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    }
+    localStorage.setItem('sway-classroom-theme', mode);
+  }
+
+  setTheme(saved);
+
+  toggle.addEventListener('click', function() {
+    const isLight = document.documentElement.classList.contains('light-mode');
+    setTheme(isLight ? 'dark' : 'light');
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  const menuIcon = menuBtn.querySelector('i');
+
+  menuBtn.addEventListener('click', function() {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuIcon.classList.toggle('fa-bars', !isOpen);
+    menuIcon.classList.toggle('fa-times', isOpen);
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileNav.classList.remove('open');
+      menuIcon.classList.remove('fa-times');
+      menuIcon.classList.add('fa-bars');
+    });
+  });
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.feature-card, .subject-card, .stat-card, .how-item, .partner-item, .cta-box').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+});
+</script>
+
+</body>
+</html>

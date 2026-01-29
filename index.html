@@ -93,6 +93,15 @@
     color: var(--text-color);
     text-decoration: none;
     letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .nav-brand-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
   }
 
   .nav-brand span {
@@ -787,7 +796,7 @@
 <!-- Navigation -->
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-brand" href="#">sway <span>classroom</span></a>
+    <a class="nav-brand" href="#"><img src="logo.png" alt="Sway Classroom logo" class="nav-brand-logo"/>sway <span>classroom</span></a>
     <ul class="nav-links">
       <li><a href="#what">What is Sway</a></li>
       <li><a href="#subjects">Subjects</a></li>

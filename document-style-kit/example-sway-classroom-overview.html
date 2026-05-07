@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#fff!important;color:#2c3e50!important">
+<head>
+    <meta charset="UTF-8">
+    <title>Sway Classroom — Scaffolded Discussions for Middle & High School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+    @page {
+        size: letter;
+        margin: 0.42in 0.58in 0.3in 0.58in;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        font-size: 8.5pt;
+        line-height: 1.52;
+        color: #2c3e50;
+        background: #fff;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+        text-align: center;
+        padding: 0.14in 0.5in 0.1in 0.5in;
+        background: linear-gradient(180deg, #eee8f5 0%, #f4f0fa 40%, #ffffff 100%);
+        border-bottom: 2px solid #e8e4f0;
+        margin-bottom: 14px;
+    }
+    .header-title {
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+    }
+    .header .logo { width: 30px; height: 30px; }
+    .header h1 { font-size: 21pt; font-weight: 700; color: #2c3e50; letter-spacing: -0.02em; }
+    .header .tagline {
+        font-family: 'Roboto Mono', monospace; font-size: 7.2pt; font-weight: 500;
+        color: #23004D; text-transform: uppercase; letter-spacing: 0.25em; margin-top: 1px;
+    }
+
+    .page2-bar {
+        text-align: center; padding: 4px 0 4px 0;
+        border-bottom: 2px solid #e8e4f0; margin-bottom: 13px;
+    }
+    .page2-bar .tagline {
+        font-family: 'Roboto Mono', monospace; font-size: 6.5pt; font-weight: 500;
+        color: #23004D; text-transform: uppercase; letter-spacing: 0.22em;
+    }
+
+    h2 {
+        font-size: 10pt; font-weight: 700; color: #2c3e50; text-transform: uppercase;
+        letter-spacing: 0.05em; border-bottom: 2px solid #e8e4f0;
+        padding-bottom: 3px; margin-bottom: 8px;
+    }
+    p { margin-bottom: 7px; }
+    a { color: #23004D; text-decoration: underline; text-underline-offset: 1.5px; }
+
+    .box-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 11px; margin-top: 6px;
+    }
+    .info-box {
+        background: linear-gradient(135deg, #f8f6fc 0%, #f0ecf7 100%);
+        border: 1px solid #e0dce8; border-radius: 8px;
+        padding: 10px 12px; font-size: 8pt; line-height: 1.43;
+        display: flex; flex-direction: column;
+    }
+    .info-box .box-title { font-size: 8.75pt; font-weight: 700; color: #2c3e50; margin-bottom: 5px; }
+    .info-box ul { list-style: none; padding: 0; margin: 0; flex: 1; }
+    .info-box li { position: relative; padding-left: 10px; margin-bottom: 4px; line-height: 1.41; }
+    .info-box li::before {
+        content: ''; position: absolute; left: 0; top: 4.5px;
+        width: 4px; height: 4px; min-width: 4px; min-height: 4px;
+        border-radius: 50%; background: #23004D; aspect-ratio: 1;
+    }
+    .info-box .box-note { font-size: 7pt; color: #5a6a7e; margin-top: 5px; }
+
+    .subject-grid-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin-top: 6px; }
+    .subject-grid-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 9px; }
+    .subject-card {
+        background: linear-gradient(135deg, #f8f6fc 0%, #f0ecf7 100%);
+        border: 1px solid #e0dce8; border-radius: 7px;
+        padding: 8px 10px; font-size: 7.5pt; line-height: 1.42;
+    }
+    .subject-card .subject-name { font-size: 8pt; font-weight: 700; color: #2c3e50; margin-bottom: 2px; }
+    .subject-card .subject-examples { font-style: italic; color: #5a6a7e; font-size: 7pt; margin-top: 3px; line-height: 1.35; }
+
+    .stat-row {
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        gap: 10px; margin: 8px 0 10px 0;
+    }
+    .stat-card {
+        background: linear-gradient(135deg, #f8f6fc 0%, #f0ecf7 100%);
+        border: 1px solid #e0dce8; border-radius: 8px;
+        padding: 12px 5px 10px 5px; text-align: center;
+    }
+    .stat-number { font-size: 17pt; font-weight: 700; color: #23004D; line-height: 1.1; }
+    .stat-label { font-size: 6.75pt; color: #5a6a7e; line-height: 1.35; margin-top: 4px; }
+
+    .callout {
+        background: linear-gradient(135deg, #f8f6fc 0%, #f0ecf7 100%);
+        border-left: 3px solid #23004D; border-radius: 0 7px 7px 0;
+        padding: 8px 12px; font-size: 7.75pt; line-height: 1.44; margin: 0 0 12px 0;
+    }
+    .callout-note { font-size: 6.75pt; color: #5a6a7e; margin-top: 4px; font-style: italic; }
+
+    .creds-list { list-style: none; padding: 0; margin: 3px 0 0 0; font-size: 7.5pt; line-height: 1.45; }
+    .creds-list li { position: relative; padding-left: 10px; margin-bottom: 1px; }
+    .creds-list li::before {
+        content: ''; position: absolute; left: 0; top: 5px;
+        width: 4px; height: 4px; border-radius: 50%; background: #23004D;
+    }
+
+    .cta-section {
+        margin-top: 10px; border-top: 2px solid #e8e4f0;
+        padding-top: 8px; text-align: center; font-size: 8.75pt;
+    }
+    .footer {
+        margin-top: 3px; font-size: 6.75pt; color: #5a6a7e;
+        text-align: center; font-style: italic; line-height: 1.45;
+    }
+    .page-break { page-break-after: always; }
+    </style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page-break">
+
+    <div class="header">
+        <div class="header-title">
+            <img class="logo" src="data:image/png;base64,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" alt="Sway Classroom Logo">
+            <h1>Sway Classroom</h1>
+        </div>
+        <div class="tagline">Scaffolded Discussions for Middle &amp; High School</div>
+    </div>
+
+    <p>About <strong>50% of employers</strong> report that even college graduates lack the critical thinking and communication skills essential for workplace success, revealing a gap that begins much earlier in students&rsquo; educational journey. <strong>Students are struggling with the dialogue and reasoning competencies that employers, colleges, and communities desperately need.</strong> Most programs teach students <em>about</em> constructive disagreement; students need hands-on, structured <em>practice</em>&mdash;in civil discourse, deliberation, perspective-taking, evidence-based reasoning, and sustaining intellectual respect across differences.</p>
+
+    <p><strong>We are seeking partners</strong> to help us further develop and pilot <a href="https://www.swayclassroom.com"><strong>Sway Classroom,</strong></a> a platform that meets these needs by providing middle and high school students with AI-scaffolded practice in constructive disagreement&mdash;building communication and critical thinking skills that students need throughout their academic careers and lives, regardless of subject area or future career path.</p>
+
+    <h2>What Is Sway Classroom?</h2>
+
+    <p><a href="https://www.swayclassroom.com"><strong>Sway Classroom</strong></a> for middle and high schools builds on the success of <a href="https://www.swaybeta.ai">Sway</a> at <strong>over 100 colleges and universities</strong>, where more than 10,000 students have used the platform to practice constructive disagreement across 16+ disciplines. Sway connects student pairs who disagree on topics chosen by their teacher and uses AI to facilitate open, thoughtful conversations&mdash;helping students develop dialogue and critical-thinking skills across all subject areas. Sway generates behavioral evidence of learning, not just self-report.</p>
+
+    <p style="margin-bottom: 5px;">Like the college version, Sway Classroom will scaffold discussions in two main ways:</p>
+
+    <div class="box-grid" style="margin-bottom: 10px;">
+        <div class="info-box">
+            <div class="box-title">1. Discussion Guidance</div>
+            <ul>
+                <li>A Sway Classroom AI Guide participates in every chat, de-escalating tense moments, ensuring students aren&rsquo;t talking past each other, and making sure everyone&rsquo;s voice is heard.</li>
+                <li>Guide improves student reasoning by posing challenging questions, prompting students to clarify vague arguments, uncovering implicit assumptions, and providing relevant information.</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <div class="box-title">2. Charitable Rephrasing</div>
+            <ul>
+                <li>When a student composes a message with unconstructive language, the AI Guide suggests a more effective way to convey their point.</li>
+                <li>This immediate feedback helps students develop habits of clear, respectful communication while preserving their core meaning.</li>
+            </ul>
+        </div>
+    </div>
+
+    <p style="font-size: 8pt; margin-bottom: 12px;">You can see how <strong>Sway College</strong> works in this <a href="https://www.swaybeta.ai/home">demo video</a> and in de-identified <a href="https://www.swaybeta.ai/reports">instructor reports</a> from actual student discussions, and you can also check out <a href="https://www.swaybeta.ai/feedback">student feedback</a>. You can even <a href="https://me.swaybeta.ai/">try it out</a> on your own with a friend or foe!</p>
+
+    <h2>Application Across Various Subject Areas</h2>
+
+    <p style="margin-bottom: 5px;">Teachers can use Sway Classroom wherever students need to clarify their values, engage with diverse viewpoints, and develop critical thinking:</p>
+
+    <div class="subject-grid-top">
+        <div class="subject-card">
+            <div class="subject-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-1px;margin-right:4px;opacity:0.55;"><path d="M12 3L2 8h2v1h16V8h2L12 3zm-4 4v7H6v-7h2zm5 0v7h-2v-7h2zm5 0v7h-2v-7h2zM3 17v2h18v-2H3z" fill="#23004D"/></svg>Civics &amp; Social Studies</div>
+            Discuss constitutional principles, current events, or policy debates&mdash;building civic reasoning and respect for difference.
+            <div class="subject-examples">Should voting be mandatory? What are the limits of free speech? How should we balance individual rights and community safety?</div>
+        </div>
+        <div class="subject-card">
+            <div class="subject-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-1px;margin-right:4px;opacity:0.55;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" fill="#23004D"/></svg>History</div>
+            Discuss historical events, controversies, and figures&mdash;deepening knowledge while developing their own perspectives.
+            <div class="subject-examples">Was the American Revolution justified? How should we remember complicated historical figures?</div>
+        </div>
+        <div class="subject-card">
+            <div class="subject-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-1px;margin-right:4px;opacity:0.55;"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z" fill="#23004D"/></svg>English Language Arts</div>
+            Engage with controversial themes in literature, debate character motivations, or explore different interpretations.
+            <div class="subject-examples">Who bears more responsibility in Romeo and Juliet? How do characters&rsquo; perspectives shape the story?</div>
+        </div>
+    </div>
+    <div class="subject-grid-bottom">
+        <div class="subject-card">
+            <div class="subject-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-1px;margin-right:4px;opacity:0.55;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="#23004D"/></svg>Social &amp; Emotional Learning</div>
+            Practice perspective-taking, empathy, self-awareness, and emotional regulation while discussing topics that matter to students.
+            <div class="subject-examples">How do we balance honesty and kindness?</div>
+        </div>
+        <div class="subject-card">
+            <div class="subject-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-1px;margin-right:4px;opacity:0.55;"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z" fill="#23004D"/></svg>Science &amp; Ethics</div>
+            Explore ethical dimensions of scientific topics like climate change, genetic engineering, or animal testing&mdash;developing skills in evaluating evidence and considering societal impacts.
+            <div class="subject-examples">When is it okay to break rules? How urgent is climate change?</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div>
+
+    <div class="page2-bar">
+        <span class="tagline">Sway Classroom &mdash; Scaffolded Discussions for Middle &amp; High School</span>
+    </div>
+
+    <h2>Free, Safe, and Simple to Use</h2>
+
+    <p>Our goal is to make Sway Classroom free, and like Sway College, it is designed to be easy for teachers to use. The platform automates administrative tasks: it solicits student opinions, pairs students who disagree, facilitates constructive conversations, and administers post-chat quizzes to assess understanding.</p>
+
+    <div class="box-grid" style="margin: 7px 0 12px 0;">
+        <div class="info-box">
+            <div class="box-title">Safety, Privacy &amp; Fairness</div>
+            <ul>
+                <li>Sway&rsquo;s AI Guide <strong>blocks slurs, insults, and personal attacks</strong>, which hold no value for furthering discussion.</li>
+                <li>Chats are private and encrypted&mdash;teachers don&rsquo;t have access to chat transcripts (except in extenuating circumstances). Student data is never used to train commercial AI models.</li>
+                <li>In a survey of 3,500+ students, <strong>87% agreed Guide treated both sides with equal respect</strong> (only 3% disagreed). In an empirical study, 600+ politically diverse Americans evaluated real Sway transcripts and <a href="https://go.swaybeta.ai/bias">perceived no directional bias</a>.</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <div class="box-title">Easy Setup</div>
+            <ul>
+                <li>No facilitators, TAs, or special training needed.</li>
+                <li>This <a href="https://www.swaybeta.ai/explainer">3-minute explainer</a> for Sway College shows how discussion sessions are set up.</li>
+                <li>Works on any device&mdash;phones, tablets, or laptops&mdash;synchronously or asynchronously.</li>
+                <li>Sway handles moderation automatically at any scale.</li>
+                <li>Students control what gets shared with instructors and can delete their accounts at any time.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>Evidence from College Sway</h2>
+
+    <p style="margin-bottom: 6px;">Since mid-2024, thousands of college students have used Sway to discuss highly contentious topics. These results demonstrate the platform&rsquo;s potential for younger learners:</p>
+
+    <div class="stat-row">
+        <div class="stat-card">
+            <div class="stat-number">92%</div>
+            <div class="stat-label">comfortable sharing honest opinions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">reported their partner was respectful</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">~45%</div>
+            <div class="stat-label">changed their mind about something</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">80%</div>
+            <div class="stat-label">improved perception of their partner</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">&lt;0.4%</div>
+            <div class="stat-label">of messages flagged as unconstructive</div>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Reducing polarization:</strong> Students are nearly 5x more likely to moderate an extreme view than to harden a moderate one. The share of students holding extreme positions dropped by 23% after a single 30-minute conversation&mdash;and this effect holds on the hardest topics, with 51.5% moderating even on issues like abortion, immigration, and gender.
+        <div class="callout-note">Based on 10,000+ matched pre/post opinion pairs across 1,630 topics at 80+ institutions. <a href="https://go.swaybeta.ai/discourse" style="color: #5a6a7e;">Learn more &rarr;</a></div>
+    </div>
+
+    <h2>Recognition for Sway College</h2>
+    <ul class="creds-list">
+        <li><a href="https://www.ed.gov/media/document/fy-2025-fipse-sp-awards-funding-summary-civil-discourse-112925.pdf"><strong>$4M U.S. Dept. of Education FIPSE grant</strong></a>&mdash;scaling Sway to 48,000 students, 375 faculty, 125 campuses</li>
+        <li><a href="https://tools-competition.org/25-winners-press-release/"><strong>Learning Engineering Tools Competition winner</strong></a> (2025)&mdash;selected from 1,000+ entries worldwide</li>
+        <li><a href="https://www.help.senate.gov/hearings/antisemitic-disruptions-on-campus-ensuring-safe-learning-environments-for-all-students"><strong>U.S. Senate HELP Committee testimony</strong></a> (2025)&mdash;cited as &ldquo;John Stuart Mill on AI&rdquo;</li>
+        <li><a href="https://go.swaybeta.ai/CHE"><strong>Chronicle of Higher Education feature</strong></a> (Jan. 2026)&mdash;in-depth profile across three institutions</li>
+    </ul>
+
+    <h2 style="margin-top: 10px;">Join Us!</h2>
+
+    <p style="margin-bottom: 5px;"><strong>We are seeking partners</strong> to help bring Sway Classroom to life. Whether you represent a school, school district, educational organization/agency, or funder, we&rsquo;d like to explore how we might work together to adapt this platform for middle and high school students. We seek:</p>
+
+    <div class="info-box" style="margin-top: 4px; padding: 9px 13px;">
+        <ul>
+            <li><strong>Curriculum and content organizations</strong> to develop standards-aligned discussion topics and teacher resources</li>
+            <li><strong>Schools and districts</strong> interested in piloting Sway Classroom</li>
+            <li><strong>Research partners</strong> interested in studying the developmental and educational impacts</li>
+            <li><strong>Funders</strong> interested in ensuring that Sway Classroom is free for schools</li>
+        </ul>
+    </div>
+
+    <div class="cta-section">
+        <strong>Join our list:</strong> Whether you are interested in partnering with us or simply staying informed about Sway Classroom, please <a href="https://invite.swaybeta.ai/classroom">sign up to be on our mailing list</a>.
+        <div style="margin-top: 6px;">
+            <strong>Contact:</strong> Michael Strambler, Ph.D., <a href="mailto:michael.strambler@yale.edu">michael.strambler@yale.edu</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        Sway Classroom is a project led by Dr. Michael Strambler in collaboration with Drs. Simon Cullen and Nicholas DiBella, the founders of Sway. Heterodox Academy provides support for both versions of Sway.
+    </div>
+
+</div>
+
+</body>
+</html>

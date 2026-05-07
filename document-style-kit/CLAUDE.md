@@ -156,7 +156,9 @@ cd /path/to/SwayDocs && node -e "..."
 
 ## Logo
 
-The Sway Classroom logo (speech bubble with pencil icon) is embedded in the template as a base64 PNG data URI. It displays at 30x30px in the header. A transparent PNG of the logo is also included at `assets/sway-classroom-logo.png` in case you need it for other purposes.
+The Sway Classroom logo (speech bubble with pencil icon) is available as a **scalable SVG** at `assets/sway-classroom-logo.svg` — use this as the primary source. It is also embedded in the template as a base64 PNG data URI at 30x30px for convenience. PNG versions at various sizes are in the repo root (logo.png, favicon-192.png, etc.).
+
+The SVG logo uses colors `#313236` (dark gray outline/pencil) and `#bfe1f4` (light blue bubble fill). When embedding in HTML documents, either reference the SVG directly or use the base64 PNG already in the template.
 
 If you need the **Sway College logo** instead (speech bubble with graduation cap), it is an inline SVG — see the `sway-overview-2026.html` file in the main SwayDocs repo for its source.
 
